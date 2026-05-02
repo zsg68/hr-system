@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Plus, Eye, Edit, FileDown, Download, Trash2, MoreHorizontal, Recycle, Columns, GripVertical, ImageIcon, ArrowUp, ArrowDown, ArrowUpDown, Loader2, Upload, FileUp, AlertTriangle } from 'lucide-react';
+import { Plus, Eye, Edit, FileDown, Download, Trash2, MoreHorizontal, Recycle, Columns, GripVertical, ImageIcon, ArrowUp, ArrowDown, ArrowUpDown, Loader2, Upload, FileUp, AlertTriangle, Users } from 'lucide-react';
 import { queryPersons, batchDeletePersons, deletePerson, createOperationLog, getUserPreferences, updateUserPreferences, getPersonById, getEducationsByPersonId, getWorkExperiencesByPersonId, getPersonExportData } from '@/db/api';
 import type { Person, PersonQueryParams } from '@/types/types';
 import { memo } from 'react';

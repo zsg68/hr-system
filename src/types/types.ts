@@ -161,6 +161,7 @@ export interface MeetingArchive {
   vote_result?: string;
   resolution_content?: string;
   status: MeetingStatus;
+  remarks?: string;
   created_by?: string;
   created_at: string;
   updated_at: string;

@@ -852,14 +852,14 @@ export default function PersonnelChangePage() {
         {/* 列表视图 */}
         <TabsContent value="list" className="space-y-4">
           <Card className="border-none shadow-sm overflow-hidden bg-card">
-            <CardHeader className="bg-primary-deep text-primary-foreground py-3 px-6">
+            <CardHeader className="bg-gradient-to-r from-blue-700 to-blue-800 text-white py-3 px-6 shadow-md">
               <div className="flex items-center justify-between">
                 <div>
                   <CardTitle className="text-base font-bold flex items-center gap-2">
                     <TrendingUp className="h-5 w-5" />
                     人员异动记录
                   </CardTitle>
-                  <CardDescription className="text-primary-foreground/80">管理全公司的人员异动数据</CardDescription>
+                  <CardDescription className="text-white/85">管理全公司的人员异动数据</CardDescription>
                 </div>
                 <div className="flex gap-2">
                   {selectedIds.length > 0 && (
@@ -883,13 +883,13 @@ export default function PersonnelChangePage() {
                       </Button>
                     </>
                   )}
-                  <Button variant="outline" onClick={() => navigate('/personnel-changes/import')}>
+                  <Button variant="secondary" onClick={() => navigate('/personnel-changes/import')}>
                     <FileUp className="mr-2 h-4 w-4" />
                     导入
                   </Button>
                   <Popover>
                     <PopoverTrigger asChild>
-                      <Button variant="outline" size="icon" title="列显示与排序">
+                      <Button variant="secondary" size="icon" title="列显示与排序">
                         <Columns className="h-4 w-4" />
                       </Button>
                     </PopoverTrigger>
@@ -996,7 +996,7 @@ export default function PersonnelChangePage() {
                     {exporting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <FileDown className="mr-2 h-4 w-4" />}
                     导出选中项
                   </Button>
-                  <Button variant="outline" onClick={() => setImportDialogOpen(true)}>
+                  <Button variant="secondary" onClick={() => setImportDialogOpen(true)}>
                     <Upload className="mr-2 h-4 w-4" />
                     批量导入
                   </Button>
@@ -1011,10 +1011,10 @@ export default function PersonnelChangePage() {
               <div className="flex gap-2 mt-4">
                 <div className="flex-1">
                   <div className="relative">
-                    <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+                    <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-gray-600" />
                     <Input
                       placeholder="搜索人员姓名..."
-                      className="pl-8"
+                      className="pl-8 bg-white text-gray-900"
                       value={searchText}
                       onChange={(e) => setSearchText(e.target.value)}
                       onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
@@ -1028,7 +1028,7 @@ export default function PersonnelChangePage() {
                     setPage(1);
                   }}
                 >
-                  <SelectTrigger className="w-[150px]">
+                  <SelectTrigger className="w-[150px] bg-white text-gray-900">
                     <SelectValue placeholder="变动类型" />
                   </SelectTrigger>
                   <SelectContent>
@@ -1038,7 +1038,7 @@ export default function PersonnelChangePage() {
                     ))}
                   </SelectContent>
                 </Select>
-                <Button variant="outline" onClick={handleSearch}>
+                <Button variant="secondary" onClick={handleSearch}>
                   <Search className="h-4 w-4" />
                 </Button>
               </div>
@@ -1248,7 +1248,7 @@ export default function PersonnelChangePage() {
 
               {/* 按类型统计 */}
               <Card className="border-none shadow-sm overflow-hidden bg-card">
-                <CardHeader className="bg-primary-deep text-primary-foreground py-3 px-6">
+                <CardHeader className="bg-gradient-to-r from-blue-700 to-blue-800 text-white py-3 px-6">
                   <CardTitle className="text-base font-bold">变动类型分布</CardTitle>
                 </CardHeader>
                 <CardContent className="pt-6">
@@ -1273,7 +1273,7 @@ export default function PersonnelChangePage() {
 
               {/* 最近变动 */}
               <Card className="border-none shadow-sm overflow-hidden bg-card">
-                <CardHeader className="bg-primary-deep text-primary-foreground py-3 px-6">
+                <CardHeader className="bg-gradient-to-r from-blue-700 to-blue-800 text-white py-3 px-6">
                   <CardTitle className="text-base font-bold">最近变动记录</CardTitle>
                 </CardHeader>
                 <CardContent className="pt-6">

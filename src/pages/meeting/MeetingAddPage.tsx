@@ -33,6 +33,7 @@ const meetingSchema = z.object({
   vote_result: z.string().optional(),
   resolution_content: z.string().optional(),
   status: z.enum(['待上会', '已决议', '执行中', '已办结', '已归档']),
+  remarks: z.string().optional(),
 });
 
 type MeetingFormValues = z.infer<typeof meetingSchema>;
@@ -74,6 +75,7 @@ export default function MeetingAddPage() {
       vote_result: '',
       resolution_content: '',
       status: '待上会',
+      remarks: '',
     },
   });
 
@@ -115,6 +117,7 @@ export default function MeetingAddPage() {
               vote_result: data.vote_result || '',
               resolution_content: data.resolution_content || '',
               status: data.status,
+              remarks: data.remarks || '',
             });
           }
         } catch (error) {
@@ -467,6 +470,24 @@ export default function MeetingAddPage() {
                       <Textarea 
                         placeholder="最终决策内容的详细描述" 
                         className="min-h-[150px]"
+                        {...field} 
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="remarks"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>备注</FormLabel>
+                    <FormControl>
+                      <Textarea 
+                        placeholder="请输入备注信息" 
+                        className="min-h-[100px]"
                         {...field} 
                       />
                     </FormControl>

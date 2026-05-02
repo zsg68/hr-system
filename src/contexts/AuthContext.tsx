@@ -47,6 +47,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   React.useEffect(() => {
+    const timeout = setTimeout(() => {
+      console.log('Auth timeout - proceeding without session');
+      setLoading(false);
+    }, 5000);
+
     supabase
       .auth
       .getSession()
@@ -59,9 +64,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       })
       // @ts-ignore
       .catch(error => {
+        console.error('Auth error:', error);
         toast.error(`获取用户信息失败: ${error.message}`);
       })
       .finally(() => {
+        clearTimeout(timeout);
         setLoading(false);
       });
 

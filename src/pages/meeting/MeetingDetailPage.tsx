@@ -157,6 +157,12 @@ export default function MeetingDetailPage() {
                     {meeting.resolution_content || '未记录'}
                   </div>
                 </div>
+                <div className="space-y-2">
+                  <p className="text-sm text-muted-foreground font-medium border-b pb-1">备注</p>
+                  <div className="text-sm bg-muted/30 p-3 rounded-md min-h-[60px] whitespace-pre-wrap">
+                    {meeting.remarks || '未记录'}
+                  </div>
+                </div>
               </CardContent>
             </Card>
           </div>

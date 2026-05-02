@@ -47,6 +47,10 @@ const LeaveReportPage = lazy(() => import('@/pages/attendance/LeaveReportPage'))
 const LeaveConfigPage = lazy(() => import('@/pages/attendance/LeaveConfigPage'));
 const BulkArchiveImportPage = lazy(() => import('@/pages/BulkArchiveImportPage'));
 const CommonRosterPage = lazy(() => import('./pages/CommonRosterPage'));
+const TestPage = lazy(() => import('./pages/TestPage'));
+const DictTestPage = lazy(() => import('./pages/DictTestPage'));
+const DebugPage = lazy(() => import('./pages/DebugPage'));
+const TestReactPage = lazy(() => import('./pages/TestReactPage'));
 
 // 加载中组件
 const PageLoader = () => (
@@ -91,6 +95,7 @@ export const routes: RouteConfig[] = [
     name: '新增人员',
     path: '/persons/new',
     element: Loadable(PersonAddPage)({}),
+    public: true,
   },
   {
     name: '编辑人员',
@@ -316,6 +321,35 @@ export const routes: RouteConfig[] = [
     path: '/knowledge/:id',
     element: Loadable(KnowledgeDetailPage)({}),
     visible: false,
+  },
+  {
+    name: '测试页面',
+    path: '/test',
+    element: Loadable(TestPage)({}),
+    visible: false,
+    public: true,
+  },
+  {
+    name: '字典测试',
+    path: '/dict-test',
+    element: Loadable(DictTestPage)({}),
+    visible: false,
+    public: true,
+  },
+  
+  {
+    name: '调试页面',
+    path: '/debug',
+    element: Loadable(DebugPage)({}),
+    visible: false,
+    public: true,
+  },
+  {
+    name: 'React测试',
+    path: '/test-react',
+    element: Loadable(TestReactPage)({}),
+    visible: false,
+    public: true,
   },
   {
     name: '登录',

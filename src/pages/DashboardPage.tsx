@@ -335,8 +335,8 @@ export default function DashboardPage() {
       </div>
 
       {/* 组织架构分析模块 */}
-      <Card className="border-2 border-primary/20">
-        <CardHeader className="bg-primary/5">
+      <Card className="card-gradient-border border-none">
+        <CardHeader className="bg-gradient-to-r from-primary/5 to-transparent">
           <div className="flex items-center justify-between">
             <div>
               <CardTitle className="flex items-center gap-2 text-lg">

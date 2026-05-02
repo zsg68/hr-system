@@ -208,23 +208,27 @@ export default function HomePage() {
             </div>
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
               {stats.map((stat, index) => (
-                <Card 
+                <div 
                   key={index} 
-                  className={`overflow-hidden hover:shadow-lg transition-all cursor-pointer group border-l-4 ${stat.borderColor}`}
+                  className="card-stat cursor-pointer group"
                   onClick={() => navigate(stat.path)}
                 >
-                  <CardContent className="p-5">
+                  <div className={`absolute left-0 top-0 bottom-0 w-1 rounded-l-2xl ${stat.borderColor.replace('border-l-', 'bg-')}`}></div>
+                  <div className="p-5 pl-6">
                     <div className="flex items-start justify-between">
-                      <div>
-                        <p className="text-sm font-medium text-muted-foreground mb-1">{stat.title}</p>
-                        <div className="text-2xl font-bold tracking-tight">{stat.value}</div>
+                      <div className="flex-1">
+                        <p className="text-xs font-medium text-muted-foreground mb-2 tracking-wide">{stat.title}</p>
+                        <div className="text-3xl font-bold tracking-tight bg-gradient-to-r from-slate-800 to-slate-600 bg-clip-text text-transparent">
+                          {stat.value}
+                        </div>
+                        <p className="text-xs text-muted-foreground mt-2">{stat.description}</p>
                       </div>
-                      <div className={`p-2.5 rounded-xl ${stat.bgColor} ${stat.color} group-hover:scale-110 transition-transform`}>
+                      <div className={`p-3 rounded-xl ${stat.bgColor} ${stat.color} group-hover:scale-110 group-hover:rotate-3 transition-all duration-300`}>
                         {stat.icon}
                       </div>
                     </div>
-                  </CardContent>
-                </Card>
+                  </div>
+                </div>
               ))}
             </div>
           </section>
@@ -239,27 +243,27 @@ export default function HomePage() {
             </div>
             <div className="grid gap-4 md:grid-cols-2">
               {quickActions.map((group, groupIdx) => (
-                <Card key={groupIdx} className="border-none bg-muted/30 shadow-none">
-                  <CardHeader className="py-3 px-5 border-b bg-muted/20">
-                    <CardTitle className="text-xs font-bold text-muted-foreground uppercase tracking-wider">{group.group}</CardTitle>
-                  </CardHeader>
-                  <CardContent className="p-2">
-                    <div className="grid grid-cols-3 gap-2">
+                <div key={groupIdx} className="card-gradient-border">
+                  <div className="px-5 py-3 border-b border-slate-100 bg-gradient-to-r from-slate-50 to-transparent">
+                    <h3 className="text-xs font-bold text-muted-foreground uppercase tracking-wider">{group.group}</h3>
+                  </div>
+                  <div className="p-4">
+                    <div className="grid grid-cols-3 gap-3">
                       {group.items.map((item, itemIdx) => (
                         <button
                           key={itemIdx}
                           onClick={() => navigate(item.path)}
-                          className="flex flex-col items-center justify-center gap-2 p-3 rounded-xl hover:bg-white hover:shadow-sm transition-all group"
+                          className="flex flex-col items-center justify-center gap-2 p-3 rounded-xl bg-white/50 hover:bg-white hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group"
                         >
-                          <div className={`p-2.5 rounded-lg bg-white shadow-sm ${item.color} group-hover:scale-110 transition-transform`}>
+                          <div className={`p-2.5 rounded-xl bg-white shadow-sm ${item.color} group-hover:scale-110 group-hover:rotate-3 transition-all duration-200`}>
                             {item.icon}
                           </div>
-                          <span className="text-xs font-medium">{item.label}</span>
+                          <span className="text-xs font-medium text-slate-700">{item.label}</span>
                         </button>
                       ))}
                     </div>
-                  </CardContent>
-                </Card>
+                  </div>
+                </div>
               ))}
             </div>
           </section>

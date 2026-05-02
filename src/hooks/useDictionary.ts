@@ -53,11 +53,19 @@ export function useDictionaries(categoryCodes: string[]) {
   
   const allCached = categoryCodes.every(code => !!dictionaryCache[code]);
   const [loading, setLoading] = useState(!allCached);
+  const [error, setError] = useState<Error | null>(null);
 
   useEffect(() => {
+    const timeout = setTimeout(() => {
+      console.log('Dictionary loading timeout for:', categoryCodes);
+      setLoading(false);
+      setError(new Error('字典加载超时'));
+    }, 10000);
+
     async function fetchAll() {
       if (allCached) {
         setLoading(false);
+        clearTimeout(timeout);
         return;
       }
 
@@ -80,10 +88,13 @@ export function useDictionaries(categoryCodes: string[]) {
           newDicts[code] = results[index];
         });
         setDictionaries(newDicts);
+        setError(null);
       } catch (error) {
         console.error('获取多个字典项失败:', error);
+        setError(error as Error);
       } finally {
         setLoading(false);
+        clearTimeout(timeout);
         categoryCodes.forEach(code => delete pendingRequests[code]);
       }
     }
@@ -91,5 +102,5 @@ export function useDictionaries(categoryCodes: string[]) {
     fetchAll();
   }, [categoryCodes.join(',')]);
 
-  return { dictionaries, loading };
+  return { dictionaries, loading, error };
 }

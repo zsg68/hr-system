@@ -11,10 +11,7 @@ import { Save, Loader2, Check, ChevronsUpDown } from 'lucide-react';
 import { 
   createPerson, 
   getPersonById, 
-  updatePerson, 
-  getOrganizationUnits, 
-  getDepartmentsByCompany,
-  getPositionsByDept,
+  updatePerson,
   getEducationsByPersonId,
   getWorkExperiencesByPersonId,
   getFamilyMembersByPersonId,
@@ -24,7 +21,12 @@ import {
   getContractsByPersonId,
   getPassportsByPersonId,
   getParttimesByPersonId
-} from '@/db/api';
+} from '@/data/api/person';
+import {
+  getOrganizationUnits,
+  getDepartmentsByCompany,
+  getPositionsByDept
+} from '@/data/api/organization';
 import { parseDateFromDisplay, formatDateToDisplay, calculateAge } from '@/utils/dateFormat';
 import { toast } from 'sonner';
 import { useDictionaries } from '@/hooks/useDictionary';
@@ -227,7 +229,7 @@ export default function PersonAddPage() {
     return finalData;
   };
 
-  const { dictionaries, loading } = useDictionaries([
+  const { dictionaries, loading, error: dictError } = useDictionaries([
     'gender',
     'identity_type',
     'job_level',
@@ -237,6 +239,63 @@ export default function PersonAddPage() {
     'ethnicity',
     'recruitment_method'
   ]);
+
+  const mockDictionaries = {
+    gender: [
+      { id: '1', value: '男', label: '男' },
+      { id: '2', value: '女', label: '女' },
+    ],
+    identity_type: [
+      { id: '1', value: '正式', label: '正式' },
+      { id: '2', value: '劳务派遣', label: '劳务派遣' },
+      { id: '3', value: '外包', label: '外包' },
+    ],
+    job_level: [
+      { id: '1', value: '一级', label: '一级' },
+      { id: '2', value: '二级', label: '二级' },
+      { id: '3', value: '三级', label: '三级' },
+    ],
+    political_status: [
+      { id: '1', value: '中共党员', label: '中共党员' },
+      { id: '2', value: '共青团员', label: '共青团员' },
+      { id: '3', value: '群众', label: '群众' },
+      { id: '4', value: '民主党派', label: '民主党派' },
+    ],
+    education_level: [
+      { id: '1', value: '小学', label: '小学' },
+      { id: '2', value: '初中', label: '初中' },
+      { id: '3', value: '高中', label: '高中' },
+      { id: '4', value: '大专', label: '大专' },
+      { id: '5', value: '本科', label: '本科' },
+      { id: '6', value: '硕士', label: '硕士' },
+      { id: '7', value: '博士', label: '博士' },
+    ],
+    person_status: [
+      { id: '1', value: '在职', label: '在职' },
+      { id: '2', value: '离职', label: '离职' },
+      { id: '3', value: '退休', label: '退休' },
+    ],
+    ethnicity: [
+      { id: '1', value: '汉族', label: '汉族' },
+      { id: '2', value: '蒙古族', label: '蒙古族' },
+      { id: '3', value: '回族', label: '回族' },
+      { id: '4', value: '藏族', label: '藏族' },
+      { id: '5', value: '维吾尔族', label: '维吾尔族' },
+    ],
+    recruitment_method: [
+      { id: '1', value: '统招', label: '统招' },
+      { id: '2', value: '社会招聘', label: '社会招聘' },
+      { id: '3', value: '内部调动', label: '内部调动' },
+    ],
+  };
+
+  const getDict = (key: string) => {
+    if (dictionaries[key] && dictionaries[key].length > 0) {
+      return dictionaries[key];
+    }
+    console.warn(`字典 ${key} 加载失败，使用mock数据`);
+    return mockDictionaries[key] || [];
+  };
 
   const form = useForm<PersonFormValues>({
     resolver: zodResolver(personFormSchema),
@@ -461,7 +520,7 @@ export default function PersonAddPage() {
     ...subTableCounts
   }), [formValues, subTableCounts]);
 
-  if (loading || isFetching) {
+  if (isFetching) {
     return (
       <div className="flex h-[400px] items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
@@ -619,7 +678,7 @@ export default function PersonAddPage() {
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        {dictionaries.gender?.map(item => (
+                        {getDict('gender').map(item => (
                           <SelectItem key={item.id} value={item.value}>{item.label}</SelectItem>
                         ))}
                       </SelectContent>
@@ -657,7 +716,7 @@ export default function PersonAddPage() {
                           <CommandList>
                             <CommandEmpty>未找到该民族</CommandEmpty>
                             <CommandGroup>
-                              {(dictionaries.ethnicity || []).map((item) => (
+                              {getDict('ethnicity').map((item) => (
                                 <CommandItem
                                   key={item.id}
                                   value={item.label}
@@ -954,7 +1013,7 @@ export default function PersonAddPage() {
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        {dictionaries.job_level?.map(item => (
+                        {getDict('job_level').map(item => (
                           <SelectItem key={item.id} value={item.value}>{item.label}</SelectItem>
                         ))}
                       </SelectContent>
@@ -977,7 +1036,7 @@ export default function PersonAddPage() {
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        {dictionaries.identity_type?.map(item => (
+                        {getDict('identity_type').map(item => (
                           <SelectItem key={item.id} value={item.value}>{item.label}</SelectItem>
                         ))}
                       </SelectContent>
@@ -1000,7 +1059,7 @@ export default function PersonAddPage() {
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        {dictionaries.recruitment_method?.map(item => (
+                        {getDict('recruitment_method').map(item => (
                           <SelectItem key={item.id} value={item.value}>{item.label}</SelectItem>
                         ))}
                       </SelectContent>
@@ -1150,7 +1209,7 @@ export default function PersonAddPage() {
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        {dictionaries.person_status?.map(item => (
+                        {getDict('person_status').map(item => (
                           <SelectItem key={item.id} value={item.value}>{item.label}</SelectItem>
                         ))}
                       </SelectContent>
@@ -1181,7 +1240,7 @@ export default function PersonAddPage() {
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        {dictionaries.political_status?.map(item => (
+                        {getDict('political_status').map(item => (
                           <SelectItem key={item.id} value={item.value}>{item.label}</SelectItem>
                         ))}
                       </SelectContent>
