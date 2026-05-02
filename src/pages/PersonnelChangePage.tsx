@@ -1209,8 +1209,8 @@ export default function PersonnelChangePage() {
                 onPageChange={setPage}
                 selectedCount={selectedIds.length}
               />
-            </CardContent>
-          </Card>
+          </CardContent>
+        </Card>
         </TabsContent>
 
         {/* 统计看板视图 */}
@@ -3891,5 +3891,6 @@ function PartTimeFormDialog({
     </Dialog>
   );
 }
+
 
 

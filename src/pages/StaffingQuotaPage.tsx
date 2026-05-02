@@ -528,6 +528,7 @@ export default function StaffingQuotaPage() {
               </Table>
             </div>
           )}
+          </div>
         </CardContent>
         {filteredData.length > 0 && (
           <div className="px-6 pb-6">
@@ -544,6 +545,7 @@ export default function StaffingQuotaPage() {
           </div>
         )}
       </Card>
+
 
       {/* Add/Edit Dialog */}
       <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
