@@ -851,12 +851,15 @@ export default function PersonnelChangePage() {
 
         {/* 列表视图 */}
         <TabsContent value="list" className="space-y-4">
-          <Card>
-            <CardHeader>
+          <Card className="border-none shadow-sm overflow-hidden bg-card">
+            <CardHeader className="bg-primary-deep text-primary-foreground py-3 px-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <CardTitle>人员异动记录</CardTitle>
-                  <CardDescription>管理全公司的人员异动数据</CardDescription>
+                  <CardTitle className="text-base font-bold flex items-center gap-2">
+                    <TrendingUp className="h-5 w-5" />
+                    人员异动记录
+                  </CardTitle>
+                  <CardDescription className="text-primary-foreground/80">管理全公司的人员异动数据</CardDescription>
                 </div>
                 <div className="flex gap-2">
                   {selectedIds.length > 0 && (
@@ -1220,20 +1223,20 @@ export default function PersonnelChangePage() {
             <>
               {/* 统计卡片 */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <Card>
+                <Card className="border-none shadow-sm bg-primary/5">
                   <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                     <CardTitle className="text-sm font-medium">总变动数</CardTitle>
-                    <Users className="h-4 w-4 text-muted-foreground" />
+                    <Users className="h-4 w-4 text-primary" />
                   </CardHeader>
                   <CardContent>
                     <div className="text-2xl font-bold">{stats.total_count}</div>
                   </CardContent>
                 </Card>
 
-                <Card>
+                <Card className="border-none shadow-sm bg-primary/5">
                   <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                     <CardTitle className="text-sm font-medium">本月变动</CardTitle>
-                    <TrendingUp className="h-4 w-4 text-muted-foreground" />
+                    <TrendingUp className="h-4 w-4 text-primary" />
                   </CardHeader>
                   <CardContent>
                     <div className="text-2xl font-bold">
@@ -1244,11 +1247,11 @@ export default function PersonnelChangePage() {
               </div>
 
               {/* 按类型统计 */}
-              <Card>
-                <CardHeader>
-                  <CardTitle>变动类型分布</CardTitle>
+              <Card className="border-none shadow-sm overflow-hidden bg-card">
+                <CardHeader className="bg-primary-deep text-primary-foreground py-3 px-6">
+                  <CardTitle className="text-base font-bold">变动类型分布</CardTitle>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="pt-6">
                   <div className="space-y-2">
                     {Object.entries(stats.by_type).map(([type, count]) => (
                       <div key={type} className="flex items-center justify-between">
@@ -1269,11 +1272,11 @@ export default function PersonnelChangePage() {
               </Card>
 
               {/* 最近变动 */}
-              <Card>
-                <CardHeader>
-                  <CardTitle>最近变动记录</CardTitle>
+              <Card className="border-none shadow-sm overflow-hidden bg-card">
+                <CardHeader className="bg-primary-deep text-primary-foreground py-3 px-6">
+                  <CardTitle className="text-base font-bold">最近变动记录</CardTitle>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="pt-6">
                   <div className="space-y-3">
                     {stats.recent_changes.map((change) => (
                       <div key={change.id} className="flex items-center justify-between p-3 border rounded-lg">

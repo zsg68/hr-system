@@ -12,7 +12,8 @@ import {
   Printer,
   History,
   Filter,
-  Download
+  Download,
+  LayoutGrid
 } from 'lucide-react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { 
@@ -370,62 +371,77 @@ export default function StaffingQuotaPage() {
         </div>
       </div>
 
-      <Card>
-        <CardHeader className="pb-3">
-          <div className="flex flex-col gap-4">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div className="relative w-full md:w-72">
-                <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-                <Input
-                  placeholder="搜索岗位、单位、部门..."
-                  className="pl-9"
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                />
+      <Card className="border-none shadow-sm overflow-hidden bg-card">
+        <CardHeader className="bg-primary-deep text-primary-foreground py-3 px-6">
+          <CardTitle className="text-base font-bold flex items-center gap-2">
+            <LayoutGrid className="h-5 w-5" />
+            岗位编制管理
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="p-0">
+          <div className="p-4 border-b bg-muted/20">
+            <div className="flex flex-col gap-4">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="relative w-full md:w-72">
+                  <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+                  <Input
+                    placeholder="搜索岗位、单位、部门..."
+                    className="pl-9 bg-background"
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                  />
+                </div>
+                <div className="flex items-center gap-2">
+                  {selectedIds.length > 0 && (
+                    <>
+                      <Button variant="outline" size="sm" onClick={() => setIsBatchEditDialogOpen(true)} className="gap-2 bg-background">
+                        <Edit className="h-4 w-4" />
+                        批量修改 ({selectedIds.length})
+                      </Button>
+                      <Button variant="destructive" size="sm" onClick={handleBatchDelete} className="gap-2">
+                        <Trash2 className="h-4 w-4" />
+                        批量删除 ({selectedIds.length})
+                      </Button>
+                    </>
+                  )}
+                  <Button variant="outline" size="sm" onClick={handleExport} className="gap-2 bg-background">
+                    <Download className="h-4 w-4" />
+                    导出数据
+                  </Button>
+                  <Button onClick={() => setIsAddDialogOpen(true)} className="gap-2">
+                    <Plus className="h-4 w-4" />
+                    新增编制
+                  </Button>
+                </div>
               </div>
               <div className="flex items-center gap-2">
-                {selectedIds.length > 0 && (
-                  <>
-                    <Button variant="outline" size="sm" onClick={() => setIsBatchEditDialogOpen(true)} className="gap-2">
-                      <Edit className="h-4 w-4" />
-                      批量修改 ({selectedIds.length})
-                    </Button>
-                    <Button variant="destructive" size="sm" onClick={handleBatchDelete} className="gap-2">
-                      <Trash2 className="h-4 w-4" />
-                      批量删除 ({selectedIds.length})
-                    </Button>
-                  </>
-                )}
+                <Filter className="h-4 w-4 text-muted-foreground" />
+                <Select value={filterOrg} onValueChange={handleOrgChange}>
+                  <SelectTrigger className="w-48 bg-background">
+                    <SelectValue placeholder="筛选单位" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">全部单位</SelectItem>
+                    {uniqueOrgs.map(org => (
+                      <SelectItem key={org} value={org}>{org}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <Select value={filterDept} onValueChange={setFilterDept} disabled={filterOrg === 'all'}>
+                  <SelectTrigger className="w-48 bg-background">
+                    <SelectValue placeholder="筛选部门" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">全部部门</SelectItem>
+                    {uniqueDepts.map(dept => (
+                      <SelectItem key={dept} value={dept}>{dept}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
             </div>
-            <div className="flex items-center gap-2">
-              <Filter className="h-4 w-4 text-muted-foreground" />
-              <Select value={filterOrg} onValueChange={handleOrgChange}>
-                <SelectTrigger className="w-48">
-                  <SelectValue placeholder="筛选单位" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">全部单位</SelectItem>
-                  {uniqueOrgs.map(org => (
-                    <SelectItem key={org} value={org}>{org}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              <Select value={filterDept} onValueChange={setFilterDept} disabled={filterOrg === 'all'}>
-                <SelectTrigger className="w-48">
-                  <SelectValue placeholder="筛选部门" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">全部部门</SelectItem>
-                  {uniqueDepts.map(dept => (
-                    <SelectItem key={dept} value={dept}>{dept}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
           </div>
-        </CardHeader>
-        <CardContent>
+          <div className="p-0">
           {loading ? (
             <div className="flex items-center justify-center py-20">
               <Loader2 className="h-8 w-8 animate-spin text-primary" />

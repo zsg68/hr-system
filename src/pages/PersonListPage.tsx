@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { cn } from '@/lib/utils';
 import { useNavigate, useLocation, useSearchParams } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -1215,9 +1215,20 @@ export default function PersonListPage() {
         onVisibleFieldsChange={setVisibleFields}
       />
 
-      <Card>
-        <CardContent className="pt-6">
-          <div className="rounded border overflow-x-auto">
+      <Card className="border-none shadow-sm overflow-hidden bg-card">
+        <CardHeader className="bg-primary-deep text-primary-foreground py-3 px-6">
+          <div className="flex items-center justify-between">
+            <CardTitle className="text-base font-bold flex items-center gap-2">
+              <Users className="h-5 w-5" />
+              人事档案库
+            </CardTitle>
+            <div className="text-xs font-medium text-primary-foreground/80 bg-white/10 px-2 py-1 rounded-full backdrop-blur-sm">
+              共计 {total} 份档案
+            </div>
+          </div>
+        </CardHeader>
+        <CardContent className="p-0">
+          <div className="overflow-x-auto">
             <Table style={{ tableLayout: 'fixed', width: 'max-content', minWidth: '100%' }}>
               <TableHeader>
                 <TableRow className="bg-muted/50">
