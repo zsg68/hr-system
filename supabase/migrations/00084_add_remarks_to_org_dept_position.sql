@@ -1,0 +1,1 @@
+ALTER TABLE org_dept_position ADD COLUMN IF NOT EXISTS remarks TEXT;

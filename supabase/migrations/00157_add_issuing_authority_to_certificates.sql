@@ -1,0 +1,1 @@
+ALTER TABLE certificate_qualification ADD COLUMN issuing_authority TEXT;

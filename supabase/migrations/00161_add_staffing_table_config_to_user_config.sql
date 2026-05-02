@@ -1,0 +1,1 @@
+ALTER TABLE user_config ADD COLUMN IF NOT EXISTS staffing_table_config JSONB;

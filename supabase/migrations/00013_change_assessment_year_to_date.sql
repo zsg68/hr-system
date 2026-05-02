@@ -1,0 +1,1 @@
+alter table annual_assessment alter column assessment_year type date using (assessment_year || '-01-01')::date;

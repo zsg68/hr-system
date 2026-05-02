@@ -1,0 +1,1 @@
+ALTER TABLE certificate_qualification ADD COLUMN IF NOT EXISTS expiry_date DATE;
